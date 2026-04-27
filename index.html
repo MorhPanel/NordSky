@@ -998,7 +998,9 @@ async function resolveMunicipalityLocation(municipality, county) {
   }
 
   if (!match) {
-    throw new Error(`No geocoding match found for ${municipality}.`);
+    const fallbackLocation = await resolveMunicipalityLocationFallback(municipality, county);
+    locationCache.set(cacheKey, fallbackLocation);
+    return fallbackLocation;
   }
 
   const location = {
@@ -1008,6 +1010,31 @@ async function resolveMunicipalityLocation(municipality, county) {
 
   locationCache.set(cacheKey, location);
   return location;
+}
+
+async function resolveMunicipalityLocationFallback(municipality, county) {
+  const response = await fetch(
+    `https://nominatim.openstreetmap.org/search?city=${encodeURIComponent(municipality)}` +
+    `&county=${encodeURIComponent(county)}` +
+    `&country=${encodeURIComponent("Norway")}` +
+    `&countrycodes=no&format=jsonv2&limit=5`
+  );
+
+  if (!response.ok) {
+    throw new Error(`No geocoding match found for ${municipality}.`);
+  }
+
+  const results = await response.json();
+  const match = Array.isArray(results) ? results[0] : null;
+
+  if (!match) {
+    throw new Error(`No geocoding match found for ${municipality}.`);
+  }
+
+  return {
+    latitude: Number(match.lat),
+    longitude: Number(match.lon)
+  };
 }
 
 async function fetchWeather(latitude, longitude) {
