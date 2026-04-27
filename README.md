@@ -2,6 +2,16 @@
 
 NordSky is a minimalist single-page weather interface for Norway. It lets users select a `fylke`, open the related `kommune` list, and view live weather conditions with a 7-day forecast.
 
+## Live Demo
+
+You can test the project live here:
+
+```text
+https://morhpanel.github.io/NordSky/
+```
+
+The live version is published with GitHub Pages and reflects the current public build of the project.
+
 ## Overview
 
 This project is built as a lightweight static frontend with no build step and no backend.
