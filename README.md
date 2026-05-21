@@ -86,6 +86,7 @@ After pushing the repository:
    - `Branch: main`
    - `Folder: / (root)`
 5. Save
+6. Your done
 
 Your site will be published at:
 
